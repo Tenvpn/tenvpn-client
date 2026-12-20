@@ -8540,21 +8540,61 @@ class AppLocalizations {
     return Intl.message('Retry', name: 'tenvpnRetry', desc: '', args: []);
   }
 
-  /// `The subscription does not update`
+  /// `Subscription update failed`
   String get tenvpnIssueUnreachable {
     return Intl.message(
-      'The subscription does not update',
+      'Subscription update failed',
       name: 'tenvpnIssueUnreachable',
       desc: '',
       args: [],
     );
   }
 
-  /// `The subscription cannot be downloaded. Check the internet or issue a new link in your account.`
+  /// `Showing saved servers. Retry later. If the error persists, copy the current link from your account.`
   String get tenvpnIssueUnreachableText {
     return Intl.message(
-      'The subscription cannot be downloaded. Check the internet or issue a new link in your account.',
+      'Showing saved servers. Retry later. If the error persists, copy the current link from your account.',
       name: 'tenvpnIssueUnreachableText',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Replace link`
+  String get tenvpnReplaceLink {
+    return Intl.message(
+      'Replace link',
+      name: 'tenvpnReplaceLink',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Use the saved link?`
+  String get tenvpnCachedTitle {
+    return Intl.message(
+      'Use the saved link?',
+      name: 'tenvpnCachedTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Saved servers may be out of date. If the connection fails, refresh the subscription or replace the link.`
+  String get tenvpnCachedText {
+    return Intl.message(
+      'Saved servers may be out of date. If the connection fails, refresh the subscription or replace the link.',
+      name: 'tenvpnCachedText',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Try connecting`
+  String get tenvpnTryCached {
+    return Intl.message(
+      'Try connecting',
+      name: 'tenvpnTryCached',
       desc: '',
       args: [],
     );

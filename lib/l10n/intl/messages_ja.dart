@@ -1441,6 +1441,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "tenvpnCabinetHintDesktop": MessageLookupByLibrary.simpleMessage(
       "Install the account as an app — always at hand",
     ),
+    "tenvpnCachedText": MessageLookupByLibrary.simpleMessage(
+      "サーバー情報が古い可能性があります。接続できない場合は更新するかリンクを変更してください。",
+    ),
+    "tenvpnCachedTitle": MessageLookupByLibrary.simpleMessage(
+      "保存したリンクで接続しますか？",
+    ),
     "tenvpnChangeLink": MessageLookupByLibrary.simpleMessage(
       "Use another subscription",
     ),
@@ -1518,10 +1524,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "This subscription no longer works. Issue a new one in your account and paste it here.",
     ),
     "tenvpnIssueUnreachable": MessageLookupByLibrary.simpleMessage(
-      "The subscription does not update",
+      "サブスクリプションを更新できません",
     ),
     "tenvpnIssueUnreachableText": MessageLookupByLibrary.simpleMessage(
-      "The subscription cannot be downloaded. Check the internet or issue a new link in your account.",
+      "保存したサーバーを表示しています。後でもう一度お試しください。問題が続く場合はアカウントから最新のリンクをコピーしてください。",
     ),
     "tenvpnKillSwitch": MessageLookupByLibrary.simpleMessage(
       "Block internet without VPN",
@@ -1583,6 +1589,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tenvpnReconnect": MessageLookupByLibrary.simpleMessage("Reconnect"),
     "tenvpnRenew": MessageLookupByLibrary.simpleMessage("Renew"),
     "tenvpnReplace": MessageLookupByLibrary.simpleMessage("Replace"),
+    "tenvpnReplaceLink": MessageLookupByLibrary.simpleMessage("リンクを変更"),
     "tenvpnReplaceText": MessageLookupByLibrary.simpleMessage(
       "The old subscription will be replaced by the new one.",
     ),
@@ -1701,6 +1708,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Start with Windows",
     ),
     "tenvpnTrayOpen": MessageLookupByLibrary.simpleMessage("Open TENVPN"),
+    "tenvpnTryCached": MessageLookupByLibrary.simpleMessage("接続する"),
     "tenvpnUpToDate": MessageLookupByLibrary.simpleMessage(
       "You have the latest version",
     ),

@@ -4,7 +4,6 @@ import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/providers/providers.dart';
-import 'package:fl_clash/state.dart';
 import 'package:fl_clash/tenvpn/tenvpn.dart';
 import 'package:fl_clash/widgets/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -14,6 +13,7 @@ import 'package:material_ui/material_ui.dart';
 import 'awg_key_view.dart';
 import 'main_view.dart' show TenvpnPing;
 import 'state.dart';
+import 'subscription_actions.dart';
 import 'theme.dart';
 
 /// The server choice, inline under the power button: the automatic choices
@@ -254,11 +254,7 @@ class TenvpnRefreshButton extends ConsumerWidget {
           customBorder: shape,
           onTap: profile == null || updating
               ? null
-              : () => globalState.safeRun(
-                  () => ref
-                      .read(profilesActionProvider.notifier)
-                      .updateProfile(profile, showLoading: true),
-                ),
+              : () => refreshSubscription(ref),
           child: SizedBox.square(
             dimension: 32,
             child: Center(

@@ -845,9 +845,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "inputRuleContent": MessageLookupByLibrary.simpleMessage(
       "Enter the rule content",
     ),
-    "installedAppsPermissionDeniedMessage": MessageLookupByLibrary.simpleMessage(
-      "The app list permission was denied, so installed apps cannot be listed. Please grant it manually in system settings.",
-    ),
+    "installedAppsPermissionDeniedMessage":
+        MessageLookupByLibrary.simpleMessage(
+          "The app list permission was denied, so installed apps cannot be listed. Please grant it manually in system settings.",
+        ),
     "installedAppsPermissionDesc": MessageLookupByLibrary.simpleMessage(
       "This system hides the installed app list until the permission is granted. Authorize it to configure the per-app proxy.",
     ),
@@ -1706,6 +1707,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "tenvpnCabinetHintDesktop": MessageLookupByLibrary.simpleMessage(
       "Install the account as an app — always at hand",
     ),
+    "tenvpnCachedText": MessageLookupByLibrary.simpleMessage(
+      "Saved servers may be out of date. If the connection fails, refresh the subscription or replace the link.",
+    ),
+    "tenvpnCachedTitle": MessageLookupByLibrary.simpleMessage(
+      "Use the saved link?",
+    ),
     "tenvpnChangeLink": MessageLookupByLibrary.simpleMessage(
       "Use another subscription",
     ),
@@ -1783,10 +1790,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "This subscription no longer works. Issue a new one in your account and paste it here.",
     ),
     "tenvpnIssueUnreachable": MessageLookupByLibrary.simpleMessage(
-      "The subscription does not update",
+      "Subscription update failed",
     ),
     "tenvpnIssueUnreachableText": MessageLookupByLibrary.simpleMessage(
-      "The subscription cannot be downloaded. Check the internet or issue a new link in your account.",
+      "Showing saved servers. Retry later. If the error persists, copy the current link from your account.",
     ),
     "tenvpnKillSwitch": MessageLookupByLibrary.simpleMessage(
       "Block internet without VPN",
@@ -1848,6 +1855,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tenvpnReconnect": MessageLookupByLibrary.simpleMessage("Reconnect"),
     "tenvpnRenew": MessageLookupByLibrary.simpleMessage("Renew"),
     "tenvpnReplace": MessageLookupByLibrary.simpleMessage("Replace"),
+    "tenvpnReplaceLink": MessageLookupByLibrary.simpleMessage("Replace link"),
     "tenvpnReplaceText": MessageLookupByLibrary.simpleMessage(
       "The old subscription will be replaced by the new one.",
     ),
@@ -1966,6 +1974,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Start with Windows",
     ),
     "tenvpnTrayOpen": MessageLookupByLibrary.simpleMessage("Open TENVPN"),
+    "tenvpnTryCached": MessageLookupByLibrary.simpleMessage("Try connecting"),
     "tenvpnUpToDate": MessageLookupByLibrary.simpleMessage(
       "You have the latest version",
     ),

@@ -885,9 +885,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "inputRuleContent": MessageLookupByLibrary.simpleMessage(
       "Введите содержимое правила",
     ),
-    "installedAppsPermissionDeniedMessage": MessageLookupByLibrary.simpleMessage(
-      "Разрешение на список приложений отклонено, поэтому установленные приложения недоступны. Предоставьте его вручную в системных настройках.",
-    ),
+    "installedAppsPermissionDeniedMessage":
+        MessageLookupByLibrary.simpleMessage(
+          "Разрешение на список приложений отклонено, поэтому установленные приложения недоступны. Предоставьте его вручную в системных настройках.",
+        ),
     "installedAppsPermissionDesc": MessageLookupByLibrary.simpleMessage(
       "Эта система не выдаёт список установленных приложений без разрешения. Предоставьте его, чтобы настроить прокси для отдельных приложений.",
     ),
@@ -1798,6 +1799,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "tenvpnCabinetHintDesktop": MessageLookupByLibrary.simpleMessage(
       "Кабинет можно поставить как приложение — всегда под рукой",
     ),
+    "tenvpnCachedText": MessageLookupByLibrary.simpleMessage(
+      "Список серверов мог устареть. Если подключение не работает, обновите подписку или замените ссылку.",
+    ),
+    "tenvpnCachedTitle": MessageLookupByLibrary.simpleMessage(
+      "Подключиться по старой ссылке?",
+    ),
     "tenvpnChangeLink": MessageLookupByLibrary.simpleMessage(
       "Взять другую подписку",
     ),
@@ -1875,16 +1882,16 @@ class MessageLookup extends MessageLookupByLibrary {
       "По ссылке пришла не подписка TENVPN. Скопируйте ссылку из кабинета заново.",
     ),
     "tenvpnIssueRemoved": MessageLookupByLibrary.simpleMessage(
-      "Устройство удалено",
+      "Ссылка больше не действует",
     ),
     "tenvpnIssueRemovedText": MessageLookupByLibrary.simpleMessage(
-      "Эта подписка больше не работает. Выпустите новую в кабинете и вставьте её сюда.",
+      "Скопируйте новую ссылку в кабинете TENVPN и нажмите «Заменить ссылку».",
     ),
     "tenvpnIssueUnreachable": MessageLookupByLibrary.simpleMessage(
-      "Подписка не обновляется",
+      "Не удалось обновить подписку",
     ),
     "tenvpnIssueUnreachableText": MessageLookupByLibrary.simpleMessage(
-      "Не удаётся скачать подписку. Проверьте интернет или выпустите новую ссылку в кабинете.",
+      "Показываем сохранённые серверы. Повторите обновление позже. Если ошибка останется, скопируйте актуальную ссылку из кабинета.",
     ),
     "tenvpnKillSwitch": MessageLookupByLibrary.simpleMessage(
       "Блокировать интернет без VPN",
@@ -1948,6 +1955,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "tenvpnReconnect": MessageLookupByLibrary.simpleMessage("Переподключиться"),
     "tenvpnRenew": MessageLookupByLibrary.simpleMessage("Продлить"),
     "tenvpnReplace": MessageLookupByLibrary.simpleMessage("Заменить"),
+    "tenvpnReplaceLink": MessageLookupByLibrary.simpleMessage(
+      "Заменить ссылку",
+    ),
     "tenvpnReplaceText": MessageLookupByLibrary.simpleMessage(
       "Старая подписка будет заменена новой.",
     ),
@@ -2076,6 +2086,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Запускать вместе с Windows",
     ),
     "tenvpnTrayOpen": MessageLookupByLibrary.simpleMessage("Открыть TENVPN"),
+    "tenvpnTryCached": MessageLookupByLibrary.simpleMessage("Попробовать"),
     "tenvpnUpToDate": MessageLookupByLibrary.simpleMessage(
       "У вас последняя версия",
     ),

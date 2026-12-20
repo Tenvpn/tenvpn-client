@@ -1265,6 +1265,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "tenvpnCabinetHintDesktop": MessageLookupByLibrary.simpleMessage(
       "Install the account as an app — always at hand",
     ),
+    "tenvpnCachedText": MessageLookupByLibrary.simpleMessage(
+      "服务器信息可能已过期。如果无法连接，请更新订阅或更换链接。",
+    ),
+    "tenvpnCachedTitle": MessageLookupByLibrary.simpleMessage("使用已保存的链接连接？"),
     "tenvpnChangeLink": MessageLookupByLibrary.simpleMessage(
       "Use another subscription",
     ),
@@ -1341,11 +1345,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "tenvpnIssueRemovedText": MessageLookupByLibrary.simpleMessage(
       "This subscription no longer works. Issue a new one in your account and paste it here.",
     ),
-    "tenvpnIssueUnreachable": MessageLookupByLibrary.simpleMessage(
-      "The subscription does not update",
-    ),
+    "tenvpnIssueUnreachable": MessageLookupByLibrary.simpleMessage("订阅更新失败"),
     "tenvpnIssueUnreachableText": MessageLookupByLibrary.simpleMessage(
-      "The subscription cannot be downloaded. Check the internet or issue a new link in your account.",
+      "当前显示已保存的服务器。请稍后重试。如果问题仍然存在，请从账户中复制最新链接。",
     ),
     "tenvpnKillSwitch": MessageLookupByLibrary.simpleMessage(
       "Block internet without VPN",
@@ -1407,6 +1409,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tenvpnReconnect": MessageLookupByLibrary.simpleMessage("Reconnect"),
     "tenvpnRenew": MessageLookupByLibrary.simpleMessage("Renew"),
     "tenvpnReplace": MessageLookupByLibrary.simpleMessage("Replace"),
+    "tenvpnReplaceLink": MessageLookupByLibrary.simpleMessage("更换链接"),
     "tenvpnReplaceText": MessageLookupByLibrary.simpleMessage(
       "The old subscription will be replaced by the new one.",
     ),
@@ -1523,6 +1526,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Start with Windows",
     ),
     "tenvpnTrayOpen": MessageLookupByLibrary.simpleMessage("Open TENVPN"),
+    "tenvpnTryCached": MessageLookupByLibrary.simpleMessage("尝试连接"),
     "tenvpnUpToDate": MessageLookupByLibrary.simpleMessage(
       "You have the latest version",
     ),

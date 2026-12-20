@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/providers/providers.dart';
-import 'package:fl_clash/state.dart';
 import 'package:fl_clash/tenvpn/tenvpn.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_symbols_icons/symbols.dart';
@@ -41,15 +40,32 @@ Future<bool> _confirm(
   return yes ?? false;
 }
 
-void refreshSubscription(WidgetRef ref) {
+Future<void> refreshSubscription(WidgetRef ref) async {
   final profile = ref.read(currentProfileProvider);
-  if (profile == null) return;
-  unawaited(
-    globalState.safeRun(
-      () => ref
-          .read(profilesActionProvider.notifier)
-          .updateProfile(profile, showLoading: true),
-    ),
+  if (profile == null || ref.read(isUpdatingProvider(profile.updatingKey))) {
+    return;
+  }
+  final context = ref.context;
+  try {
+    await ref
+        .read(profilesActionProvider.notifier)
+        .updateProfile(profile, showLoading: true);
+  } on Exception {
+    // Keep feedback inline. A global notification would cover the expiry line.
+    if (context.mounted &&
+        ref.read(tenvpnUpdateErrorsProvider)[profile.id] == null) {
+      rethrow;
+    }
+  }
+}
+
+Future<bool> confirmCachedConnection(BuildContext context) {
+  final l = context.appLocalizations;
+  return _confirm(
+    context,
+    title: l.tenvpnCachedTitle,
+    text: l.tenvpnCachedText,
+    action: l.tenvpnTryCached,
   );
 }
 

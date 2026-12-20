@@ -59,13 +59,17 @@ class TenvpnMainView extends ConsumerWidget {
                   children: [
                     const _TopBar(),
                     const SizedBox(height: 4),
-                    Center(
-                      child: TenvpnPowerButton(phase: phase, size: button),
-                    ),
-                    const SizedBox(height: 14),
-                    _StatusHint(phase: phase),
-                    const SizedBox(height: 6),
-                    const TenvpnExpiryLine(),
+                    if (issue?.hidesServers != true ||
+                        phase != ConnectionPhase.off) ...[
+                      Center(
+                        child: TenvpnPowerButton(phase: phase, size: button),
+                      ),
+                      const SizedBox(height: 14),
+                      if (issue == null || phase != ConnectionPhase.error)
+                        _StatusHint(phase: phase),
+                      const SizedBox(height: 6),
+                    ],
+                    if (issue == null) const TenvpnExpiryLine(),
                     if (issue != null) ...[
                       const SizedBox(height: 14),
                       TenvpnSubscriptionIssueCard(issue: issue),
@@ -238,7 +242,25 @@ class TenvpnPowerButton extends ConsumerWidget {
       letterSpacing: p.strict ? 1.2 : -0.3,
       color: phase == ConnectionPhase.off ? p.text : color,
     );
-    void toggle() => ref.read(commonActionProvider.notifier).toggleRunning();
+    Future<void> toggle() async {
+      if (!ref.read(isStartProvider)) {
+        final issue = ref.read(tenvpnSubscriptionIssueProvider);
+        if (issue?.hidesServers == true) return;
+        if (issue?.code == 502) {
+          final id = ref.read(currentProfileIdProvider);
+          if (!await confirmCachedConnection(context) || !context.mounted) {
+            return;
+          }
+          if (ref.read(isStartProvider) ||
+              ref.read(currentProfileIdProvider) != id ||
+              ref.read(tenvpnSubscriptionIssueProvider)?.hidesServers == true) {
+            return;
+          }
+        }
+      }
+      ref.read(commonActionProvider.notifier).toggleRunning();
+    }
+
     final ringSize = p.strict ? size : size * 0.8;
     final ring = _Ring(
       phase: phase,
@@ -583,6 +605,12 @@ class TenvpnSubscriptionIssueCard extends ConsumerWidget {
                         ),
                 ),
               ),
+              IconButton(
+                key: const ValueKey('tenvpn-issue-menu'),
+                tooltip: l.tenvpnSectionSubscription,
+                icon: const Icon(Symbols.more_vert),
+                onPressed: () => showSubscriptionMenu(context, ref),
+              ),
             ],
           ),
           const SizedBox(height: 6),
@@ -599,28 +627,21 @@ class TenvpnSubscriptionIssueCard extends ConsumerWidget {
               ),
             ),
           const SizedBox(height: 12),
-          Row(
-            children: [
-              Expanded(
-                child: TenvpnBigButton(
-                  key: const ValueKey('tenvpn-issue-replace'),
-                  label: l.tenvpnChangeLink,
-                  height: 44,
-                  onPressed: () => takeAnotherSubscription(context),
-                ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: TenvpnBigButton(
-                  key: const ValueKey('tenvpn-issue-refresh'),
-                  label: l.tenvpnRetry,
-                  primary: false,
-                  loading: updating,
-                  height: 44,
-                  onPressed: () => refreshSubscription(ref),
-                ),
-              ),
-            ],
+          TenvpnBigButton(
+            key: const ValueKey('tenvpn-issue-refresh'),
+            label: l.tenvpnRetry,
+            primary: !issue.hidesServers,
+            loading: updating,
+            height: 52,
+            onPressed: () => refreshSubscription(ref),
+          ),
+          const SizedBox(height: 8),
+          TenvpnBigButton(
+            key: const ValueKey('tenvpn-issue-replace'),
+            label: l.tenvpnReplaceLink,
+            primary: issue.hidesServers,
+            height: 52,
+            onPressed: () => takeAnotherSubscription(context),
           ),
         ],
       ),

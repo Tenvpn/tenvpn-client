@@ -256,6 +256,7 @@ void main() {
     WidgetTester tester,
     Widget child, {
     AppLook look = AppLook.burrow,
+    Locale? locale,
   }) async {
     tester.view.physicalSize = const Size(420, 900);
     tester.view.devicePixelRatio = 1;
@@ -265,6 +266,7 @@ void main() {
       UncontrolledProviderScope(
         container: container,
         child: TestApp(
+          locale: locale,
           child: Theme(
             data: buildTenvpnTheme(brightness: Brightness.dark, look: look),
             child: child,
@@ -1176,6 +1178,7 @@ void main() {
 
     _tv('a removed device hides the dead servers and says why', (tester) async {
       await showMain(tester, status(404));
+      expect(find.byType(TenvpnPowerButton), findsNothing);
       expect(
         find.byKey(const ValueKey('tenvpn-issue-removed')),
         findsOneWidget,
@@ -1194,17 +1197,50 @@ void main() {
       tester,
     ) async {
       await showMain(tester, status(502));
+      expect(find.byKey(const ValueKey('tenvpn-expiry')), findsNothing);
+      final retry = find.byKey(const ValueKey('tenvpn-issue-refresh'));
+      final replace = find.byKey(const ValueKey('tenvpn-issue-replace'));
+      expect(
+        tester.getBottomLeft(retry).dy,
+        lessThan(tester.getTopLeft(replace).dy),
+      );
+      await tester.tap(find.byKey(const ValueKey('tenvpn-connect')));
+      await tester.pumpAndSettle();
+      expect(text('Use the saved link?'), findsOneWidget);
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
       expect(
         find.byKey(const ValueKey('tenvpn-issue-unreachable')),
         findsOneWidget,
       );
       expect(find.byType(TenvpnServerList), findsOneWidget);
+      expect(common.toggles, 0);
       container.read(tenvpnUpdateErrorsProvider.notifier).clear(1);
       await tester.pump();
       expect(
         find.byKey(const ValueKey('tenvpn-issue-unreachable')),
         findsNothing,
       );
+    });
+
+    _tv('Russian retry card fits a narrow phone and keeps the menu', (
+      tester,
+    ) async {
+      container = build(items: [profile]);
+      container
+          .read(tenvpnUpdateErrorsProvider.notifier)
+          .record(1, status(502));
+      await pump(tester, const TenvpnMainView(), locale: const Locale('ru'));
+      tester.view.physicalSize = const Size(320, 720);
+      await tester.pumpAndSettle();
+      expect(text('Не удалось обновить подписку'), findsOneWidget);
+      expect(text('Заменить ссылку'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tester.tap(find.byKey(const ValueKey('tenvpn-issue-menu')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('tenvpn-menu-cabinet')), findsOneWidget);
+      await tester.tapAt(const Offset(10, 10));
+      await tester.pumpAndSettle();
     });
 
     _tv('the expiry line opens the subscription menu', (tester) async {
