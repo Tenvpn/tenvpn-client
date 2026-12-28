@@ -2,6 +2,10 @@
 
 Формат — по версиям, свежее сверху. История апстрима до форка — в репозиториях [FlClash-Patched](https://github.com/chenx-dust/FlClash-Patched/blob/main/CHANGELOG.md) и [FlClash](https://github.com/chen08209/FlClash).
 
+## [1.0.4] — 2026-12-28
+
+- Обновили иконки TENVPN и иллюстрации Фера на экранах подключения.
+
 ## [1.0.3] — 2026-11-09
 
 Android — также на [tenproxy.site/app](https://tenproxy.site/app/).
